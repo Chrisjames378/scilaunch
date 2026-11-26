@@ -1,0 +1,6 @@
+{
+  "name": "SciLaunch",
+  "description": "Scientific software promotion, press kit generator, embeddable partner banners, academic citations, and outlet discovery hub.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

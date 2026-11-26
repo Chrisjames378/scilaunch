@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SciLaunch | Scientific App Promotion & Press Kit</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            950: '#042f2e',
+                        },
+                        slate: {
+                            850: '#151e2e',
+                            900: '#0f172a',
+                            950: '#090d16',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-brand-500/30 selection:text-brand-400">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Top Navigation -->
+    <nav class="sticky top-0 z-40 w-full backdrop-blur-md bg-slate-950/85 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-400 to-blue-600 flex items-center justify-center text-slate-950 font-bold shadow-lg shadow-brand-500/20">
+                        <i class="fa-solid fa-satellite-dish text-base"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-lg tracking-tight text-white">Sci<span class="text-brand-400">Launch</span></span>
+                        <span class="hidden sm:inline-block ml-2 px-2 py-0.5 text-[10px] font-mono uppercase bg-slate-800 text-slate-400 rounded-md border border-slate-700">Outreach & Promo Hub</span>
+                    </div>
+                </div>
+
+                <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-400">
+                    <a href="#studio" class="hover:text-white transition-colors">1. Ad & Pitch Studio</a>
+                    <a href="#embed" class="hover:text-white transition-colors">2. Banners & Image Export</a>
+                    <a href="#academic" class="hover:text-white transition-colors">3. Citation & Badges</a>
+                    <a href="#directories" class="hover:text-white transition-colors">4. Target Science Sites</a>
+                </div>
+
+                <button onclick="openAddAppModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-500 hover:bg-brand-400 text-slate-950 text-xs sm:text-sm font-semibold transition-all shadow-lg shadow-brand-500/20">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Add Your App</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header / Value Proposition -->
+    <header class="relative overflow-hidden pt-12 pb-14 border-b border-slate-800/80 bg-slate-900/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-mono mb-4">
+                    <i class="fa-solid fa-bullhorn"></i>
+                    <span>SCIENTIFIC SOFTWARE SYNDICATION ENGINE</span>
+                </div>
+                <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
+                    Advertise Your Science Apps to <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-blue-400">New Platforms & Labs</span>
+                </h1>
+                <p class="mt-4 text-base sm:text-lg text-slate-400 leading-relaxed">
+                    Select one of your apps below to instantly generate tailored press releases, editorial pitches for science blogs, social announcements, and ready-to-paste HTML banner ads for partner websites.
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECTION 1: Interactive Pitch & Ad Copy Studio -->
+    <section id="studio" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="flex flex-col lg:flex-row gap-8">
+            
+            <!-- Left Column: App Selector & Customization -->
+            <div class="w-full lg:w-1/3 space-y-6">
+                <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-sm font-mono uppercase tracking-wider text-brand-400">Step 1: Select App to Promote</h2>
+                        <span id="app-count-badge" class="text-xs text-slate-500 font-mono">4 Apps</span>
+                    </div>
+                    
+                    <div id="app-selector-list" class="space-y-2.5">
+                        <!-- App radio cards populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Live Parameter Tweaker -->
+                <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+                    <h2 class="text-sm font-mono uppercase tracking-wider text-slate-300">Customize Campaign Details</h2>
+                    
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Target Website / Publication Name</label>
+                        <input type="text" id="input-target-site" value="Nature Computational Science / ScienceDaily" oninput="updateOutputs()" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-brand-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Key Breakthrough / Hook</label>
+                        <input type="text" id="input-hook" oninput="updateOutputs()" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-brand-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Live App Destination URL</label>
+                        <input type="url" id="input-url" oninput="updateOutputs()" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-brand-500">
+                    </div>
+
+                    <!-- UTM Campaign Tracking Builder -->
+                    <div class="pt-3 border-t border-slate-800 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <label class="text-xs font-mono text-brand-400 flex items-center gap-1.5">
+                                <i class="fa-solid fa-chart-line"></i> UTM Analytics Tracking
+                            </label>
+                            <input type="checkbox" id="toggle-utm" checked onchange="updateOutputs()" class="accent-teal-500 rounded cursor-pointer">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[10px] text-slate-500 mb-0.5">utm_source (Site)</label>
+                                <input type="text" id="utm-source" value="sciencedaily" oninput="updateOutputs()" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-300 font-mono text-xs focus:outline-none focus:border-brand-500">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] text-slate-500 mb-0.5">utm_medium (Format)</label>
+                                <input type="text" id="utm-medium" value="partner_banner" oninput="updateOutputs()" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-300 font-mono text-xs focus:outline-none focus:border-brand-500">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Generated Outreach & Ad Copy -->
+            <div class="w-full lg:w-2/3">
+                <div class="p-6 sm:p-8 rounded-2xl bg-slate-900 border border-slate-800 h-full flex flex-col justify-between space-y-6">
+                    <div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-800">
+                            <div>
+                                <h2 class="text-sm font-mono uppercase tracking-wider text-brand-400">Step 2: Copy Tailored Promotion Assets</h2>
+                                <p class="text-xs text-slate-400 mt-0.5">Ready to paste into email pitches, directory forms, and sponsored ads.</p>
+                            </div>
+                            <span id="char-count" class="self-start sm:self-auto px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 font-mono text-xs text-slate-400">0 chars</span>
+                        </div>
+
+                        <!-- Channel Format Tabs -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 my-5 p-1.5 rounded-xl bg-slate-950 border border-slate-800">
+                            <button onclick="switchTab('editorial')" id="tab-editorial" class="promo-tab py-2 px-3 rounded-lg text-xs font-semibold bg-brand-500 text-slate-950 transition-all">
+                                Science Blog Pitch
+                            </button>
+                            <button onclick="switchTab('directory')" id="tab-directory" class="promo-tab py-2 px-3 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">
+                                Directory Listing
+                            </button>
+                            <button onclick="switchTab('sponsored')" id="tab-sponsored" class="promo-tab py-2 px-3 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">
+                                Newsletter Ad
+                            </button>
+                            <button onclick="switchTab('social')" id="tab-social" class="promo-tab py-2 px-3 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">
+                                Academic Social
+                            </button>
+                        </div>
+
+                        <div class="space-y-2">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span id="output-label" class="text-[11px] font-mono uppercase tracking-wider text-slate-400">EMAIL PITCH FOR SCIENCE JOURNALISTS & BLOG EDITORS</span>
+                                <div class="flex items-center gap-1.5">
+                                    <select id="ai-tone-select" class="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-700 text-slate-300 text-xs focus:outline-none focus:border-brand-500">
+                                        <option value="journalist">Tone: Science Journalist Scoop</option>
+                                        <option value="academic">Tone: Peer-Reviewed & Rigorous</option>
+                                        <option value="punchy">Tone: Short & High-Converting</option>
+                                        <option value="grant">Tone: Institutional / Grant Impact</option>
+                                    </select>
+                                    <button onclick="refinePitchWithAI()" id="ai-refine-btn" class="px-3 py-1 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-500/40 text-indigo-300 text-xs font-semibold transition-all flex items-center gap-1.5">
+                                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                        <span>AI Tailor</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <textarea id="promo-output" rows="13" class="w-full p-4 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 font-mono text-xs sm:text-sm leading-relaxed focus:outline-none focus:border-brand-500"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-slate-800">
+                        <p class="text-xs text-slate-500">Tip: Edit any text directly inside the box above before copying.</p>
+                        <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
+                            <button onclick="downloadPressKitMarkdown()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-medium text-xs transition-all flex items-center gap-1.5" title="Download full Press Kit as Markdown">
+                                <i class="fa-solid fa-file-arrow-down text-brand-400"></i>
+                                <span>Export .MD Kit</span>
+                            </button>
+                            <button onclick="openMailtoPitch()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-medium text-xs transition-all flex items-center gap-1.5" title="Open in default email client">
+                                <i class="fa-regular fa-paper-plane text-brand-400"></i>
+                                <span>Send Email</span>
+                            </button>
+                            <button onclick="copyText('promo-output', 'Promotional pitch copied to clipboard!')" class="px-5 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-400 text-slate-950 font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-brand-500/20">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>Copy Pitch</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: Embeddable Banner Ads & Cards for Partner Websites -->
+    <section id="embed" class="bg-slate-900/40 border-y border-slate-800/80 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-10">
+                <span class="text-brand-400 font-mono text-xs uppercase tracking-wider">Cross-Site Syndication</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Embeddable Banner Ads & Showcase Cards</h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-2">
+                    Want to advertise your app on a science portal, university lab page, or partner blog? Copy the self-contained HTML snippet below to place a live interactive banner on any external site.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Live Visual Preview -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-mono uppercase tracking-wider text-slate-400">Live Ad Preview (Responsive Partner Widget)</span>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button onclick="setBannerMode('single')" id="mode-single-btn" class="px-2.5 py-1 rounded-lg bg-brand-500/20 text-brand-400 text-xs border border-brand-500/40 font-medium">Single App Card</button>
+                            <button onclick="setBannerMode('suite')" id="mode-suite-btn" class="px-2.5 py-1 rounded-lg bg-slate-900 text-slate-400 text-xs border border-slate-800">Full App Suite Bar</button>
+                            <span class="text-slate-700">|</span>
+                            <button onclick="setBannerTheme('dark')" id="theme-dark-btn" class="px-2.5 py-1 rounded-lg bg-slate-800 text-white text-xs border border-slate-600">Dark UI</button>
+                            <button onclick="setBannerTheme('light')" id="theme-light-btn" class="px-2.5 py-1 rounded-lg bg-slate-900 text-slate-400 text-xs border border-slate-800">Light Journal UI</button>
+                        </div>
+                    </div>
+
+                    <!-- Preview Container -->
+                    <div id="banner-preview-wrapper" class="p-6 sm:p-8 rounded-2xl bg-slate-950 border border-dashed border-slate-700 flex items-center justify-center min-h-[220px]">
+                        <!-- Rendered dynamically via JS -->
+                    </div>
+
+                    <!-- Downloadable Graphic Banner Card (For Newsletters & Ad Networks) -->
+                    <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <div class="text-xs font-semibold text-white flex items-center gap-2">
+                                <i class="fa-regular fa-image text-brand-400"></i>
+                                <span>Need an Image Banner (PNG) instead of HTML?</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-0.5">Generates a crisp 1200×628 OpenGraph / Newsletter Ad Graphic ready to upload.</p>
+                        </div>
+                        <button onclick="downloadBannerPNG()" class="px-4 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-400 text-slate-950 font-semibold text-xs whitespace-nowrap transition-all flex items-center justify-center gap-2 shadow-lg shadow-brand-500/20">
+                            <i class="fa-solid fa-download"></i>
+                            <span>Download 1200×628 PNG</span>
+                        </button>
+                    </div>
+                    <canvas id="banner-canvas" width="1200" height="628" class="hidden"></canvas>
+                </div>
+
+                <!-- Embed Code Box -->
+                <div class="lg:col-span-5 p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-semibold text-white">Self-Contained HTML Embed Snippet</h3>
+                        <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-mono text-[10px] border border-emerald-500/20">Zero Dependencies</span>
+                    </div>
+                    <p class="text-xs text-slate-400">Send this snippet to science website owners or paste it into your own articles/newsletters.</p>
+                    
+                    <textarea id="embed-code-output" rows="7" readonly class="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-brand-400 font-mono text-xs leading-relaxed focus:outline-none"></textarea>
+
+                    <button onclick="copyText('embed-code-output', 'HTML Ad Banner code copied!')" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-medium text-sm border border-slate-700 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-code text-brand-400"></i>
+                        <span>Copy HTML Ad Snippet</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: Academic Citation & GitHub README Badges -->
+    <section id="academic" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+        <div class="mb-8">
+            <span class="text-brand-400 font-mono text-xs uppercase tracking-wider">Academic Virality & Backlinks</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Citation Block & README Shields</h2>
+            <p class="text-slate-400 text-sm mt-2">Make it effortless for researchers to cite your app in papers and link back to your site from GitHub repositories.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- BibTeX Citation Generator -->
+            <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col justify-between space-y-4">
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-sm font-semibold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-quote-left text-brand-400"></i>
+                            <span>Ready-to-Cite BibTeX Entry</span>
+                        </h3>
+                        <span class="text-[11px] font-mono text-slate-500">For Preprints & Journals</span>
+                    </div>
+                    <textarea id="bibtex-output" rows="7" readonly class="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 font-mono text-xs leading-relaxed focus:outline-none"></textarea>
+                </div>
+                <button onclick="copyText('bibtex-output', 'BibTeX citation copied!')" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-medium text-xs sm:text-sm border border-slate-700 transition-all flex items-center justify-center gap-2">
+                    <i class="fa-regular fa-copy text-brand-400"></i>
+                    <span>Copy BibTeX Citation</span>
+                </button>
+            </div>
+
+            <!-- GitHub / Docs Markdown Badge -->
+            <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col justify-between space-y-4">
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-sm font-semibold text-white flex items-center gap-2">
+                            <i class="fa-brands fa-markdown text-brand-400"></i>
+                            <span>Markdown Promo Badge (GitHub & Docs)</span>
+                        </h3>
+                        <span class="text-[11px] font-mono text-slate-500">Drives Organic Backlinks</span>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 mb-3 flex items-center justify-center">
+                        <span id="badge-visual-preview" class="inline-flex items-center overflow-hidden rounded-md text-xs font-mono shadow">
+                            <!-- Rendered by JS -->
+                        </span>
+                    </div>
+                    <textarea id="markdown-badge-output" rows="4" readonly class="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-brand-400 font-mono text-xs leading-relaxed focus:outline-none"></textarea>
+                </div>
+                <button onclick="copyText('markdown-badge-output', 'Markdown badge copied!')" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-medium text-xs sm:text-sm border border-slate-700 transition-all flex items-center justify-center gap-2">
+                    <i class="fa-regular fa-copy text-brand-400"></i>
+                    <span>Copy Markdown Badge</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Schema.org SEO & Science Aggregator Metadata -->
+        <div class="mt-6 p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <h3 class="text-sm font-semibold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-magnifying-glass-chart text-brand-400"></i>
+                        <span>Schema.org Scientific Software JSON-LD (Auto-Discovery SEO)</span>
+                    </h3>
+                    <p class="text-xs text-slate-400 mt-0.5">Paste inside your app's <code class="text-slate-300">&lt;head&gt;</code> tag so Google Search, science directories, and AI crawlers index it as a verified scientific tool.</p>
+                </div>
+                <button onclick="copyText('schema-output', 'Schema.org JSON-LD copied!')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-medium text-xs border border-slate-700 transition-all flex items-center gap-2 self-start sm:self-auto">
+                    <i class="fa-regular fa-copy text-brand-400"></i>
+                    <span>Copy JSON-LD Snippet</span>
+                </button>
+            </div>
+            <textarea id="schema-output" rows="6" readonly class="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-indigo-300 font-mono text-xs leading-relaxed focus:outline-none"></textarea>
+        </div>
+    </section>
+
+    <!-- SECTION 4: Curated Science Websites & App Directories to Submit To -->
+    <section id="directories" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+                <span class="text-brand-400 font-mono text-xs uppercase tracking-wider">Distribution Channels</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Where to Advertise & List Scientific Apps</h2>
+                <p class="text-slate-400 text-sm mt-2">High-impact science websites, research directories, and developer hubs to submit your generated pitches.</p>
+            </div>
+            
+            <div class="text-xs font-mono text-slate-400 bg-slate-900 px-3.5 py-2 rounded-xl border border-slate-800">
+                Submissions Completed: <span id="submitted-counter" class="text-brand-400 font-bold">0</span> / 6
+            </div>
+        </div>
+
+        <!-- Live AI Science Outlet & Directory Scout -->
+        <div class="mb-10 p-6 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-900 to-indigo-950/30 border border-indigo-500/30 space-y-4">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-1.5 text-xs font-mono text-indigo-300 uppercase tracking-wider">
+                        <i class="fa-solid fa-radar"></i>
+                        <span>Live Niche Outlet Scout (Web Search Grounded)</span>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-bold text-white mt-1">Find Active Science Blogs, Newsletters & Portals for Your App</h3>
+                    <p class="text-xs text-slate-400 mt-0.5">Discovers real websites, submission portals, and communities tailored to your selected app's scientific discipline.</p>
+                </div>
+                <button onclick="discoverScienceOutlets()" id="discover-outlets-btn" class="px-5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/20 whitespace-nowrap">
+                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                    <span>Scout Outlets for Selected App</span>
+                </button>
+            </div>
+            <div id="discovered-outlets-results" class="hidden pt-4 border-t border-slate-800/80 space-y-3">
+                <!-- Grounded AI results injected here -->
+            </div>
+        </div>
+
+        <div id="directories-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Directory cards injected by JS -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 py-8 text-center text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-satellite-dish text-brand-400"></i>
+                <span class="font-semibold text-slate-300">SciLaunch Syndication Kit</span>
+            </div>
+            <p>Built to help scientific developers get their software discovered by researchers worldwide.</p>
+        </div>
+    </footer>
+
+    <!-- Modal: Add Custom App -->
+    <div id="add-app-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-6 sm:p-8 relative shadow-2xl">
+            <button onclick="closeAddAppModal()" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <h3 class="text-xl font-bold text-white">Add Your Science App</h3>
+            <p class="text-xs text-slate-400 mt-1 mb-6">Enter your app's details to generate instant ad copy, pitches, and embeddable banners.</p>
+
+            <form onsubmit="handleAddApp(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-slate-400 mb-1">App Name</label>
+                    <input type="text" id="new-name" required placeholder="e.g., BioFold Studio" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-brand-500">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1">Scientific Field</label>
+                        <input type="text" id="new-field" required placeholder="e.g., Computational Biology" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1">App URL</label>
+                        <input type="url" id="new-url" required placeholder="https://myapp.science" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-brand-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-400 mb-1">One-Line Value Proposition (Hook)</label>
+                    <input type="text" id="new-hook" required placeholder="e.g., Renders 100k-atom protein structures in-browser with zero lag" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-brand-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-400 mb-1">Detailed Summary (For Press & Directories)</label>
+                    <textarea id="new-summary" rows="3" required placeholder="Explain how researchers use it and what makes it faster/better than legacy tools..." class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-brand-500"></textarea>
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-500 hover:bg-brand-400 text-slate-950 font-semibold text-sm transition-all">
+                    Generate Launch Assets
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Pre-loaded apps from your portfolio (easily add your own via the UI)
+        let myApps = [
+            {
+                id: 'genesight',
+                name: 'GeneSight 3D',
+                field: 'Bioinformatics & Genomics',
+                hook: 'Browser-based 60fps protein folding visualizer & CRISPR off-target predictor with zero server uploads.',
+                summary: 'GeneSight 3D eliminates heavy desktop installations by rendering complex PDB macromolecular structures directly via WebGL. Researchers can highlight binding pockets, simulate point mutations, and export publication-grade diagrams locally.',
+                url: 'https://sciforge.io/genesight',
+                badgeColor: '#14b8a6'
+            },
+            {
+                id: 'spectraflow',
+                name: 'SpectraFlow AI',
+                field: 'Analytical Chemistry & AI',
+                hook: 'Automated mass spectrometry peak deconvolution that processes 500+ LC-MS/MS runs per minute.',
+                summary: 'Designed for analytical chemistry labs drowning in raw spectral data. SpectraFlow cleans baseline noise, identifies overlapping isotopic peaks, and cross-references open spectral libraries in seconds.',
+                url: 'https://sciforge.io/spectraflow',
+                badgeColor: '#3b82f6'
+            },
+            {
+                id: 'kineticlab',
+                name: 'KineticLab Sim',
+                field: 'Computational Physics',
+                hook: 'Real-time Navier-Stokes fluid thermodynamics & particle sandbox for rapid pre-lab prototyping.',
+                summary: 'Allows physicists and material engineers to model thermal dissipation, laminar-to-turbulent transitions, and electromagnetic field interactions with instant parameter sliders and CSV telemetry export.',
+                url: 'https://sciforge.io/kineticlab',
+                badgeColor: '#a855f7'
+            },
+            {
+                id: 'protocolsync',
+                name: 'ProtocolSync LIMS',
+                field: 'Laboratory Operations',
+                hook: 'Zero-bloat electronic lab notebook with built-in stoichiometry engine and QR sample lineage.',
+                summary: 'Built to replace fragmented spreadsheets in wet labs. Track reagent inventory, get low-stock alerts on enzymes, and lock timestamped experimental protocols for IP compliance.',
+                url: 'https://sciforge.io/protocolsync',
+                badgeColor: '#f59e0b'
+            }
+        ];
+
+        // Target Science Websites & Directories
+        const targetChannels = [
+            {
+                name: 'bio.tools (ELIXIR Registry)',
+                type: 'Official Research Directory',
+                audience: 'Bioinformaticians & Life Science Labs',
+                tip: 'Use the "Directory Listing" tab. Emphasize open data formats (FASTA, PDB, mzML) and reproducibility.',
+                url: 'https://bio.tools'
+            },
+            {
+                name: 'Product Hunt (Science & Tech)',
+                type: 'App Launch Platform',
+                audience: 'Early Adopters, Founders & Science Tech',
+                tip: 'Launch on Tuesday/Wednesday. Include an interactive demo link requiring no signup wall.',
+                url: 'https://www.producthunt.com'
+            },
+            {
+                name: 'Hacker News (Show HN)',
+                type: 'Developer & Research Community',
+                audience: 'Computational Scientists & Engineers',
+                tip: 'Title format: "Show HN: [App Name] – [Technical Hook]". Focus on architecture (WebGL, WASM, local-first).',
+                url: 'https://news.ycombinator.com/show'
+            },
+            {
+                name: 'TLDR Science / Nature Briefing',
+                type: 'Science Newsletters',
+                audience: '100k+ Daily Academic Readers',
+                tip: 'Use the "Newsletter Ad" tab to pitch sponsored placements or submit to their tools roundup.',
+                url: 'https://tldr.tech/science'
+            },
+            {
+                name: 'r/bioinformatics & r/labrats',
+                type: 'Academic Communities',
+                audience: 'Working PhDs, Postdocs & Lab Managers',
+                tip: 'Share a short GIF/video demo solving a real lab bottleneck rather than pure marketing copy.',
+                url: 'https://www.reddit.com/r/bioinformatics'
+            },
+            {
+                name: 'ResearchGate & Academic X/Bluesky',
+                type: 'Peer Network',
+                audience: 'Principal Investigators & Collaborators',
+                tip: 'Use the "Academic Social" tab and tag relevant open-science hashtags (#OpenScience #CompBio).',
+                url: 'https://www.researchgate.net'
+            }
+        ];
+
+        let selectedAppId = myApps[0].id;
+        let currentTab = 'editorial';
+        let bannerTheme = 'dark';
+        let bannerMode = 'single';
+        let completedSubmissions = new Set();
+
+        // Load saved apps and progress from localStorage if available
+        function loadSavedState() {
+            try {
+                const savedApps = localStorage.getItem('scilaunch_apps');
+                if (savedApps) {
+                    const parsed = JSON.parse(savedApps);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        myApps = parsed;
+                        selectedAppId = myApps[0].id;
+                    }
+                }
+                const savedSubs = localStorage.getItem('scilaunch_submissions');
+                if (savedSubs) {
+                    completedSubmissions = new Set(JSON.parse(savedSubs));
+                }
+            } catch (e) {
+                console.warn('LocalStorage unavailable:', e);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem('scilaunch_apps', JSON.stringify(myApps));
+                localStorage.setItem('scilaunch_submissions', JSON.stringify([...completedSubmissions]));
+            } catch (e) {
+                console.warn('LocalStorage save skipped:', e);
+            }
+        }
+
+        // Initialize UI
+        function init() {
+            loadSavedState();
+            renderAppSelector();
+            selectApp(selectedAppId);
+            renderDirectories();
+        }
+
+        // Render Left App Selector List
+        function renderAppSelector() {
+            const container = document.getElementById('app-selector-list');
+            document.getElementById('app-count-badge').textContent = `${myApps.length} Apps`;
+
+            container.innerHTML = myApps.map(app => {
+                const isSelected = app.id === selectedAppId;
+                return `
+                    <div class="w-full p-3.5 rounded-xl border transition-all flex items-center justify-between gap-2 ${
+                        isSelected 
+                        ? 'bg-brand-500/10 border-brand-500 text-white shadow-sm' 
+                        : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+                    }">
+                        <button onclick="selectApp('${app.id}')" class="flex-1 text-left">
+                            <div class="font-semibold text-sm ${isSelected ? 'text-brand-400' : 'text-white'}">${app.name}</div>
+                            <div class="text-xs text-slate-500 mt-0.5">${app.field}</div>
+                        </button>
+                        <div class="flex items-center gap-2">
+                            ${myApps.length > 1 ? `
+                                <button onclick="deleteApp('${app.id}')" title="Remove app" class="p-1.5 rounded-lg text-slate-600 hover:text-rose-400 hover:bg-slate-900 transition-colors">
+                                    <i class="fa-regular fa-trash-can text-xs"></i>
+                                </button>
+                            ` : ''}
+                            <button onclick="selectApp('${app.id}')" class="p-1">
+                                <i class="fa-solid ${isSelected ? 'fa-circle-check text-brand-400' : 'fa-chevron-right text-slate-600 text-xs'}"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function deleteApp(id) {
+            if (myApps.length <= 1) return;
+            myApps = myApps.filter(a => a.id !== id);
+            if (selectedAppId === id) {
+                selectedAppId = myApps[0].id;
+            }
+            saveState();
+            selectApp(selectedAppId);
+            showToast('Removed app from portfolio list.');
+        }
+
+        // Select an App and Populate Inputs
+        function selectApp(id) {
+            selectedAppId = id;
+            const app = myApps.find(a => a.id === id);
+            if (!app) return;
+
+            document.getElementById('input-hook').value = app.hook;
+            document.getElementById('input-url').value = app.url;
+
+            renderAppSelector();
+            updateOutputs();
+        }
+
+        // Switch Promo Copy Tab
+        function switchTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll('.promo-tab').forEach(btn => {
+                btn.classList.remove('bg-brand-500', 'text-slate-950');
+                btn.classList.add('text-slate-400', 'hover:text-white');
+            });
+            const activeBtn = document.getElementById(`tab-${tab}`);
+            activeBtn.classList.remove('text-slate-400', 'hover:text-white');
+            activeBtn.classList.add('bg-brand-500', 'text-slate-950');
+
+            updateOutputs();
+        }
+
+        // Generate All Promotional Text & HTML Embed Code
+        function updateOutputs() {
+            const app = myApps.find(a => a.id === selectedAppId);
+            if (!app) return;
+
+            const targetSite = document.getElementById('input-target-site').value.trim() || 'Science Publication';
+            const hook = document.getElementById('input-hook').value.trim() || app.hook;
+            const rawUrl = document.getElementById('input-url').value.trim() || app.url;
+
+            // Build UTM tracked URL if enabled
+            const useUtm = document.getElementById('toggle-utm').checked;
+            const utmSource = encodeURIComponent(document.getElementById('utm-source').value.trim() || 'science_site');
+            const utmMedium = encodeURIComponent(document.getElementById('utm-medium').value.trim() || 'referral');
+            const utmCampaign = encodeURIComponent(app.id);
+            const separator = rawUrl.includes('?') ? '&' : '?';
+            const trackedUrl = useUtm 
+                ? `${rawUrl}${separator}utm_source=${utmSource}&utm_medium=${utmMedium}&utm_campaign=${utmCampaign}`
+                : rawUrl;
+
+            const outputBox = document.getElementById('promo-output');
+            const label = document.getElementById('output-label');
+            let generatedText = '';
+
+            if (currentTab === 'editorial') {
+                label.textContent = 'EMAIL PITCH FOR SCIENCE JOURNALISTS & BLOG EDITORS';
+                generatedText = `Subject: New Research Tool: ${app.name} — ${hook.slice(0, 65)}...\n\nHi ${targetSite} Editorial Team,\n\nI’ve been following ${targetSite}'s coverage of ${app.field} and wanted to share a new web-based scientific application I recently built for researchers in the field.\n\nTool Name: ${app.name}\nLive Access: ${trackedUrl}\n\nThe Breakthrough:\n${hook}\n\nWhy It Matters for Your Readers:\n${app.summary}\n\nUnlike legacy desktop software that requires complex installation or server data uploads, ${app.name} runs directly in the browser with reproducible export capabilities.\n\nI’d love to offer your readers early featured access, provide a walkthrough, or supply high-res figures for a short tool spotlight.\n\nBest regards,\n[Your Name / Lab]\n[Your Contact Info]`;
+            } else if (currentTab === 'directory') {
+                label.textContent = 'SCIENTIFIC SOFTWARE DIRECTORY & CATALOG SUBMISSION';
+                generatedText = `APPLICATION TITLE:\n${app.name} — ${app.field} Platform\n\nSHORT TAGLINE (120 chars):\n${hook}\n\nFULL ABSTRACT / DESCRIPTION:\n${app.summary} Engineered for modern research workflows, ${app.name} enables rapid browser-based analysis without compromising local data privacy or reproducibility.\n\nPRIMARY CATEGORY:\n${app.field}\n\nACCESS URL:\n${trackedUrl}\n\nKEY CAPABILITIES:\n• Zero-install browser execution\n• Reproducible data & figure export\n• Built for academic & industrial R&D teams`;
+            } else if (currentTab === 'sponsored') {
+                label.textContent = 'SPONSORED NEWSLETTER & SCIENCE WEBSITE AD COPY';
+                generatedText = `HEADLINE:\nUpgrade Your ${app.field} Workflow with ${app.name}\n\nBODY COPY (50 Words):\nTired of clunky legacy lab software? ${app.name} delivers ${hook.toLowerCase()} Built for speed, accuracy, and instant browser access—no heavy installations required. Join researchers accelerating their discovery pipeline today.\n\nCALL TO ACTION (CTA):\nTry ${app.name} Live → ${trackedUrl}`;
+            } else if (currentTab === 'social') {
+                label.textContent = 'ACADEMIC SOCIAL & SHOW HN LAUNCH POST';
+                generatedText = `Excited to share ${app.name}, a new tool I built for ${app.field}! 🚀🔬\n\n${hook}\n\n${app.summary}\n\nTry it directly in your browser (no install needed): ${trackedUrl}\n\nFeedback from fellow researchers and developers is hugely appreciated! 👇\n\n#OpenScience #SciTech #ResearchTools #ComputationalScience`;
+            }
+
+            outputBox.value = generatedText;
+            document.getElementById('char-count').textContent = `${generatedText.length} chars`;
+
+            renderBannerPreviewAndCode(app, hook, trackedUrl);
+            updateAcademicAssets(app, hook, rawUrl);
+        }
+
+        // Update BibTeX Citation & GitHub Markdown Badge
+        function updateAcademicAssets(app, hook, rawUrl) {
+            const year = new Date().getFullYear();
+            const citeKey = app.name.replace(/[^a-zA-Z0-9]/g, '') + year;
+
+            const bibtex = `@software{${citeKey},
+  author       = {[Your Name / Research Group]},
+  title        = {{${app.name}}: ${hook}},
+  year         = {${year}},
+  publisher    = {SciLaunch Software Registry},
+  version      = {1.0.0},
+  url          = {${rawUrl}}
+}`;
+            document.getElementById('bibtex-output').value = bibtex;
+
+            const encodedTitle = encodeURIComponent(app.name.replace(/-/g, '--'));
+            const badgeUrl = `https://img.shields.io/badge/Powered_by-${encodedTitle}-14b8a6?style=for-the-badge&logo=atom&logoColor=white`;
+            document.getElementById('markdown-badge-output').value = `[![Powered by ${app.name}](${badgeUrl})](${rawUrl})`;
+
+            document.getElementById('badge-visual-preview').innerHTML = `
+                <span class="bg-slate-800 text-slate-300 px-2.5 py-1.5 font-semibold tracking-wider uppercase text-[10px]">Powered by</span>
+                <span class="bg-brand-500 text-slate-950 px-3 py-1.5 font-bold text-[11px]">${app.name}</span>
+            `;
+
+            const schemaJson = `<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "${app.name.replace(/"/g, '\\"')}",
+  "applicationCategory": "ScientificApplication",
+  "applicationSubCategory": "${app.field.replace(/"/g, '\\"')}",
+  "operatingSystem": "Web Browser",
+  "description": "${hook.replace(/"/g, '\\"')}",
+  "url": "${rawUrl}",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+<\/script>`;
+            document.getElementById('schema-output').value = schemaJson;
+        }
+
+        // Tailor Pitch Dynamically using Gemini API
+        async function refinePitchWithAI() {
+            const app = myApps.find(a => a.id === selectedAppId);
+            if (!app) return;
+
+            const btn = document.getElementById('ai-refine-btn');
+            const outputBox = document.getElementById('promo-output');
+            const targetSite = document.getElementById('input-target-site').value.trim() || 'Science Website';
+            const tone = document.getElementById('ai-tone-select').value;
+            const currentDraft = outputBox.value;
+
+            const originalHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Tailoring...</span>`;
+
+            const toneInstructions = {
+                journalist: 'Write like an insider tech/science press tip for an editor at ' + targetSite + '. Focus on novelty, speed, and why their readers will care.',
+                academic: 'Write with rigorous, peer-reviewed scientific precision emphasizing reproducibility, data formats, and zero-bloat methodology.',
+                punchy: 'Make it ultra-concise, energetic, and high-converting with clear bullet points and a strong call-to-action.',
+                grant: 'Highlight institutional value, lab productivity ROI, and open-science accessibility for department heads and PIs.'
+            };
+
+            const prompt = `Rewrite and improve the following promotional outreach copy for my scientific web application "${app.name}" (${app.field}).
+Target outlet: ${targetSite}
+Format category: ${currentTab}
+Style directive: ${toneInstructions[tone] || toneInstructions.journalist}
+Keep the exact destination URL intact. Output ONLY the ready-to-send text without markdown code fences or conversational filler.
+
+Draft to refine:
+${currentDraft}`;
+
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            let attempts = 0;
+            const maxAttempts = 3;
+            while (attempts < maxAttempts) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: prompt }] }]
+                        })
+                    });
+                    if (!response.ok) throw new Error('API request failed');
+                    const result = await response.json();
+                    const refinedText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (refinedText) {
+                        outputBox.value = refinedText.trim();
+                        document.getElementById('char-count').textContent = `${outputBox.value.length} chars`;
+                        showToast(`Pitch tailored for ${targetSite}!`);
+                    }
+                    break;
+                } catch (err) {
+                    attempts++;
+                    if (attempts >= maxAttempts) {
+                        showToast('Could not reach AI service—template draft preserved.');
+                    } else {
+                        await new Promise(r => setTimeout(r, Math.pow(2, attempts - 1) * 1000));
+                    }
+                }
+            }
+
+            btn.disabled = false;
+            btn.innerHTML = originalHtml;
+        }
+
+        // Open Pitch Directly in Default Email Client
+        function openMailtoPitch() {
+            const text = document.getElementById('promo-output').value;
+            const lines = text.split('\n');
+            let subject = 'New Scientific Web Application';
+            let body = text;
+
+            if (lines[0] && lines[0].toLowerCase().startsWith('subject:')) {
+                subject = lines[0].replace(/^subject:\s*/i, '').trim();
+                body = lines.slice(2).join('\n').trim();
+            }
+
+            const mailtoUrl = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            window.open(mailtoUrl, '_blank');
+            showToast('Opening pitch in your email app...');
+        }
+
+        // Download Complete Markdown Press Kit Bundle
+        function downloadPressKitMarkdown() {
+            const app = myApps.find(a => a.id === selectedAppId);
+            if (!app) return;
+
+            const pitch = document.getElementById('promo-output').value;
+            const embed = document.getElementById('embed-code-output').value;
+            const bibtex = document.getElementById('bibtex-output').value;
+            const schema = document.getElementById('schema-output').value;
+
+            const mdContent = `# ${app.name} — Scientific Press & Syndication Kit
+**Field:** ${app.field}  
+**Live URL:** ${app.url}
+
+---
+
+## 1. Promotional Pitch / Ad Copy
+\`\`\`text
+${pitch}
+\`\`\`
+
+## 2. Partner Website Embeddable Banner (HTML)
+\`\`\`html
+${embed}
+\`\`\`
+
+## 3. Academic Citation (BibTeX)
+\`\`\`bibtex
+${bibtex}
+\`\`\`
+
+## 4. Schema.org SEO Metadata
+\`\`\`html
+${schema}
+\`\`\`
+`;
+            const blob = new Blob([mdContent], { type: 'text/markdown;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `${app.id}-press-kit.md`;
+            link.click();
+            showToast(`Exported ${app.id}-press-kit.md!`);
+        }
+
+        // Discover Real Science Websites & Submission Channels via Search-Grounded Gemini
+        async function discoverScienceOutlets() {
+            const app = myApps.find(a => a.id === selectedAppId);
+            if (!app) return;
+
+            const btn = document.getElementById('discover-outlets-btn');
+            const resultsBox = document.getElementById('discovered-outlets-results');
+            const originalHtml = btn.innerHTML;
+
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Searching Science Outlets...</span>`;
+            resultsBox.classList.remove('hidden');
+            resultsBox.innerHTML = `<div class="text-xs font-mono text-indigo-300 animate-pulse">Scanning active science blogs, software registries, and newsletters for ${app.field}...</div>`;
+
+            const prompt = `Find 5 real, active science websites, software directories, newsletters, or niche online communities where a developer can submit, list, or pitch a new web application in the field of "${app.field}" (App: "${app.name}" — ${app.hook}).
+For each outlet, list:
+1. Outlet Name & Type (Directory, Science News Blog, Newsletter, or Community)
+2. Why it fits this specific app
+3. Actionable tip on how to submit or contact editors.
+Keep formatting clean and concise.`;
+
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            let attempts = 0;
+            while (attempts < 3) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: prompt }] }],
+                            tools: [{ google_search: {} }]
+                        })
+                    });
+                    if (!response.ok) throw new Error('Search request failed');
+                    const result = await response.json();
+                    const candidate = result?.candidates?.[0];
+                    const text = candidate?.content?.parts?.[0]?.text || 'No outlets returned.';
+                    
+                    const attributions = candidate?.groundingMetadata?.groundingAttributions || [];
+                    const linksHtml = attributions
+                        .filter(a => a.web?.uri && a.web?.title)
+                        .slice(0, 5)
+                        .map(a => `<a href="${a.web.uri}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-700 hover:border-indigo-400 text-xs text-indigo-300 transition-colors"><i class="fa-solid fa-link text-[10px]"></i><span>${a.web.title}</span></a>`)
+                        .join('');
+
+                    resultsBox.innerHTML = `
+                        <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 text-xs sm:text-sm text-slate-300 whitespace-pre-line leading-relaxed">${text}</div>
+                        ${linksHtml ? `<div class="flex flex-wrap items-center gap-2 pt-1"><span class="text-[11px] font-mono text-slate-500">Verified Links:</span>${linksHtml}</div>` : ''}
+                    `;
+                    showToast(`Found target outlets for ${app.field}!`);
+                    break;
+                } catch (err) {
+                    attempts++;
+                    if (attempts >= 3) {
+                        resultsBox.innerHTML = `<div class="text-xs text-rose-400">Unable to reach search service right now. Try again in a moment.</div>`;
+                    } else {
+                        await new Promise(r => setTimeout(r, Math.pow(2, attempts - 1) * 1000));
+                    }
+                }
+            }
+
+            btn.disabled = false;
+            btn.innerHTML = originalHtml;
+        }
+
+        // Download Graphic Banner Card as PNG (1200x628)
+        function downloadBannerPNG() {
+            const app = myApps.find(a => a.id === selectedAppId);
+            if (!app) return;
+
+            const hook = document.getElementById('input-hook').value.trim() || app.hook;
+            const rawUrl = document.getElementById('input-url').value.trim() || app.url;
+
+            const canvas = document.getElementById('banner-canvas');
+            const ctx = canvas.getContext('2d');
+            const isDark = bannerTheme === 'dark';
+
+            // Background Fill
+            ctx.fillStyle = isDark ? '#090d16' : '#f8fafc';
+            ctx.fillRect(0, 0, 1200, 628);
+
+            // Subtle Grid Lines
+            ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.03)' : 'rgba(0, 0, 0, 0.03)';
+            ctx.lineWidth = 1;
+            for (let x = 0; x < 1200; x += 60) {
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 628); ctx.stroke();
+            }
+            for (let y = 0; y < 628; y += 60) {
+                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1200, y); ctx.stroke();
+            }
+
+            // Accent Border Frame
+            ctx.strokeStyle = '#14b8a6';
+            ctx.lineWidth = 6;
+            ctx.strokeRect(24, 24, 1152, 580);
+
+            // Category Pill
+            ctx.fillStyle = isDark ? 'rgba(20, 184, 166, 0.18)' : '#ccfbf1';
+            ctx.fillRect(80, 85, 420, 42);
+            ctx.fillStyle = isDark ? '#2dd4bf' : '#0f766e';
+            ctx.font = 'bold 20px monospace';
+            ctx.fillText(`FEATURED SCIENCE APP • ${app.field.toUpperCase()}`, 96, 113);
+
+            // App Title
+            ctx.fillStyle = isDark ? '#ffffff' : '#0f172a';
+            ctx.font = 'bold 68px sans-serif';
+            ctx.fillText(app.name, 80, 215);
+
+            // Hook Text (Word-wrapped)
+            ctx.fillStyle = isDark ? '#94a3b8' : '#334155';
+            ctx.font = '30px sans-serif';
+            const words = hook.split(' ');
+            let line = '';
+            let yPos = 285;
+            for (let n = 0; n < words.length; n++) {
+                const testLine = line + words[n] + ' ';
+                if (ctx.measureText(testLine).width > 1020 && n > 0) {
+                    ctx.fillText(line, 80, yPos);
+                    line = words[n] + ' ';
+                    yPos += 44;
+                } else {
+                    line = testLine;
+                }
+            }
+            ctx.fillText(line, 80, yPos);
+
+            // CTA Button Box
+            ctx.fillStyle = '#14b8a6';
+            ctx.fillRect(80, 475, 290, 68);
+            ctx.fillStyle = '#042f2e';
+            ctx.font = 'bold 26px sans-serif';
+            ctx.fillText('Launch Live App →', 112, 518);
+
+            // Domain URL Footer
+            ctx.fillStyle = isDark ? '#64748b' : '#64748b';
+            ctx.font = '22px monospace';
+            ctx.fillText(rawUrl.replace(/^https?:\/\//, ''), 410, 517);
+
+            // Trigger Download
+            const link = document.createElement('a');
+            link.download = `${app.id}-promo-banner.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showToast(`Downloaded ${app.id}-promo-banner.png (1200×628)!`);
+        }
+
+        // Render Visual Ad Preview + Self-Contained HTML Snippet
+        function renderBannerPreviewAndCode(app, hook, url) {
+            const isDark = bannerTheme === 'dark';
+            const bg = isDark ? '#0f172a' : '#ffffff';
+            const cardBg = isDark ? '#1e293b' : '#f8fafc';
+            const border = isDark ? '#1e293b' : '#e2e8f0';
+            const titleColor = isDark ? '#f8fafc' : '#0f172a';
+            const textColor = isDark ? '#94a3b8' : '#475569';
+            const badgeBg = isDark ? 'rgba(20, 184, 166, 0.15)' : '#f0fdfa';
+            const badgeText = isDark ? '#2dd4bf' : '#0d9488';
+
+            let snippet = '';
+
+            if (bannerMode === 'single') {
+                snippet = `<div style="font-family:system-ui,-apple-system,sans-serif;background:${bg};border:1px solid ${border};border-radius:14px;padding:18px 22px;max-width:640px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 4px 20px rgba(0,0,0,0.08);">
+  <div style="flex:1;min-width:240px;">
+    <span style="display:inline-block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;background:${badgeBg};color:${badgeText};padding:3px 8px;border-radius:6px;margin-bottom:6px;">Featured Science Tool • ${app.field}</span>
+    <div style="font-size:17px;font-weight:700;color:${titleColor};margin-bottom:4px;">${app.name}</div>
+    <div style="font-size:13px;color:${textColor};line-height:1.45;">${hook}</div>
+  </div>
+  <a href="${url}" target="_blank" rel="noopener" style="background:#14b8a6;color:#042f2e;font-weight:600;font-size:13px;padding:10px 18px;border-radius:10px;text-decoration:none;white-space:nowrap;">Launch App →</a>
+</div>`;
+            } else {
+                const suiteItems = myApps.slice(0, 4).map(item => {
+                    const itemUrl = item.id === app.id ? url : item.url;
+                    return `<a href="${itemUrl}" target="_blank" rel="noopener" style="flex:1;min-width:135px;background:${cardBg};border:1px solid ${border};border-radius:10px;padding:12px;text-decoration:none;display:block;">
+      <div style="font-size:10px;font-weight:600;color:${badgeText};text-transform:uppercase;margin-bottom:4px;">${item.field.split('&')[0].trim()}</div>
+      <div style="font-size:13px;font-weight:700;color:${titleColor};margin-bottom:4px;">${item.name}</div>
+      <div style="font-size:11px;color:${textColor};line-height:1.35;">${item.hook.slice(0, 58)}...</div>
+    </a>`;
+                }).join('\n    ');
+
+                snippet = `<div style="font-family:system-ui,-apple-system,sans-serif;background:${bg};border:1px solid ${border};border-radius:16px;padding:18px;max-width:680px;box-shadow:0 4px 20px rgba(0,0,0,0.08);">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+    <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:${badgeText};">Explore Our Scientific Web Apps</span>
+    <span style="font-size:11px;color:${textColor};">Zero-Install Browser Tools</span>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;">
+    ${suiteItems}
+  </div>
+</div>`;
+            }
+
+            document.getElementById('banner-preview-wrapper').innerHTML = snippet;
+            document.getElementById('embed-code-output').value = snippet;
+        }
+
+        function setBannerMode(mode) {
+            bannerMode = mode;
+            const singleBtn = document.getElementById('mode-single-btn');
+            const suiteBtn = document.getElementById('mode-suite-btn');
+            if (mode === 'single') {
+                singleBtn.className = 'px-2.5 py-1 rounded-lg bg-brand-500/20 text-brand-400 text-xs border border-brand-500/40 font-medium';
+                suiteBtn.className = 'px-2.5 py-1 rounded-lg bg-slate-900 text-slate-400 text-xs border border-slate-800';
+            } else {
+                suiteBtn.className = 'px-2.5 py-1 rounded-lg bg-brand-500/20 text-brand-400 text-xs border border-brand-500/40 font-medium';
+                singleBtn.className = 'px-2.5 py-1 rounded-lg bg-slate-900 text-slate-400 text-xs border border-slate-800';
+            }
+            updateOutputs();
+        }
+
+        function setBannerTheme(theme) {
+            bannerTheme = theme;
+            const darkBtn = document.getElementById('theme-dark-btn');
+            const lightBtn = document.getElementById('theme-light-btn');
+            
+            if (theme === 'dark') {
+                darkBtn.className = 'px-2.5 py-1 rounded-lg bg-slate-800 text-white text-xs border border-slate-600';
+                lightBtn.className = 'px-2.5 py-1 rounded-lg bg-slate-900 text-slate-400 text-xs border border-slate-800';
+            } else {
+                lightBtn.className = 'px-2.5 py-1 rounded-lg bg-slate-800 text-white text-xs border border-slate-600';
+                darkBtn.className = 'px-2.5 py-1 rounded-lg bg-slate-900 text-slate-400 text-xs border border-slate-800';
+            }
+            updateOutputs();
+        }
+
+        // Render Target Science Websites Checklist
+        function renderDirectories() {
+            const grid = document.getElementById('directories-grid');
+            document.getElementById('submitted-counter').textContent = completedSubmissions.size;
+
+            grid.innerHTML = targetChannels.map((site, index) => {
+                const isDone = completedSubmissions.has(index);
+                return `
+                    <div class="p-6 rounded-2xl bg-slate-900 border ${isDone ? 'border-brand-500/50 bg-brand-950/10' : 'border-slate-800'} flex flex-col justify-between transition-all">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-brand-400 font-mono text-[11px] border border-slate-800">${site.type}</span>
+                                <button onclick="toggleSubmitted(${index})" class="text-xs font-mono px-2.5 py-1 rounded-lg border transition-colors ${
+                                    isDone 
+                                    ? 'bg-brand-500 text-slate-950 border-brand-500 font-semibold' 
+                                    : 'bg-slate-800 text-slate-400 border-slate-700 hover:text-white'
+                                }">
+                                    ${isDone ? '✓ Pitched' : 'Mark Pitched'}
+                                </button>
+                            </div>
+                            <h3 class="text-lg font-bold text-white">${site.name}</h3>
+                            <p class="text-xs text-slate-400 mt-1">Audience: <span class="text-slate-300">${site.audience}</span></p>
+                            <div class="mt-4 p-3 rounded-xl bg-slate-950/80 border border-slate-800/80 text-xs text-slate-300 leading-relaxed">
+                                <span class="text-brand-400 font-semibold">Strategy:</span> ${site.tip}
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+                            <a href="${site.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-brand-400 hover:text-brand-300 flex items-center gap-1.5">
+                                <span>Visit Platform</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                            <button onclick="copyText('promo-output', 'Current pitch copied for ${site.name}!')" class="text-xs text-slate-400 hover:text-white transition-colors">
+                                Copy Pitch
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleSubmitted(index) {
+            if (completedSubmissions.has(index)) {
+                completedSubmissions.delete(index);
+            } else {
+                completedSubmissions.add(index);
+                showToast(`Marked ${targetChannels[index].name} as pitched!`);
+            }
+            saveState();
+            renderDirectories();
+        }
+
+        // Add Custom App Modal Logic
+        function openAddAppModal() {
+            const modal = document.getElementById('add-app-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAddAppModal() {
+            const modal = document.getElementById('add-app-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleAddApp(e) {
+            e.preventDefault();
+            const name = document.getElementById('new-name').value.trim();
+            const field = document.getElementById('new-field').value.trim();
+            const url = document.getElementById('new-url').value.trim();
+            const hook = document.getElementById('new-hook').value.trim();
+            const summary = document.getElementById('new-summary').value.trim();
+
+            const newId = 'app-' + Date.now();
+            myApps.unshift({
+                id: newId,
+                name,
+                field,
+                hook,
+                summary,
+                url,
+                badgeColor: '#14b8a6'
+            });
+
+            closeAddAppModal();
+            e.target.reset();
+            saveState();
+            selectApp(newId);
+            showToast(`Generated promo kit & embeddable banner for ${name}!`);
+        }
+
+        // Clipboard Copy Utility (iFrame-safe)
+        function copyText(elementId, successMsg) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            el.select();
+            document.execCommand('copy');
+            showToast(successMsg);
+        }
+
+        // Toast Notification
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'px-4 py-3 rounded-xl bg-slate-800 border border-brand-500/40 text-white text-xs sm:text-sm shadow-xl flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0';
+            toast.innerHTML = `<i class="fa-solid fa-circle-check text-brand-400"></i><span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Backdrop click close
+        window.addEventListener('click', (e) => {
+            if (e.target.id === 'add-app-modal') closeAddAppModal();
+        });
+
+        // Start
+        init();
+    </script>
+</body>
+</html>
